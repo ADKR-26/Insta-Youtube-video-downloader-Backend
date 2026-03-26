@@ -27,9 +27,15 @@ class InstagramDownloader:
         ig_password = os.getenv("IG_PASSWORD")
         browser = os.getenv("BROWSER_FOR_COOKIES")
         cookie_file = os.getenv("COOKIE_FILE")
-        
-        # Only apply Instagram credentials if the url is for Instagram
-        if "instagram.com" in url.lower():
+        ig_cookies_text = os.getenv("IG_COOKIES_TEXT")
+
+        if ig_cookies_text:
+             cookie_path = os.path.join(tempfile.gettempdir(), 'ig_cookies.txt')
+             with open(cookie_path, 'w') as f:
+                 f.write(ig_cookies_text.replace('\\n', '\n'))
+             ydl_opts['cookiefile'] = cookie_path
+        elif "instagram.com" in url.lower():
+            # Only apply Instagram credentials if the url is for Instagram
             if ig_username and ig_password:
                 ydl_opts['username'] = ig_username
                 ydl_opts['password'] = ig_password
