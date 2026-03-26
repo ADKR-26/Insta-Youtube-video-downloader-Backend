@@ -1,4 +1,5 @@
 import os
+import tempfile
 import yt_dlp
 from typing import Optional, Any
 from dotenv import load_dotenv
@@ -7,8 +8,8 @@ load_dotenv()
 
 
 class InstagramDownloader:
-    def __init__(self, download_dir: str = "downloads"):
-        self.download_dir = download_dir
+    def __init__(self, download_dir: Optional[str] = None):
+        self.download_dir = download_dir or tempfile.gettempdir()
         if not os.path.exists(self.download_dir):
             os.makedirs(self.download_dir)
 

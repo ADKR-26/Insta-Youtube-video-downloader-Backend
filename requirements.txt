@@ -1,6 +1,5 @@
-yt-dlp==2023.12.30  # Latest stable; pin for reproducibility
-fastapi==0.104.1
-uvicorn[standard]==0.24.0
-python-multipart==0.0.6  # For file uploads if needed
-pydantic==2.5.0  # For data validation
-python-dotenv==1.0.0  # For .env loading
+fastapi>=0.110.0
+uvicorn>=0.29.0
+yt-dlp>=2024.03.10
+python-dotenv>=1.0.1
+pydantic>=2.7.0
