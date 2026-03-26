@@ -1,0 +1,25 @@
+# environments
+.env
+.venv
+venv/
+env/
+
+# project specific
+downloads/
+*.mp4
+*.webm
+*.mkv
+*.webm.part
+*.mp4.part
+*.env
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# os & ide
+.vscode/
+.idea/
+.DS_Store
